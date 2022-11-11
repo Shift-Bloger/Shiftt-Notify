@@ -11,14 +11,14 @@
 
 ياكى
 
-قىستۇرمىنى چۈشىرىپ '/wp-content/plugins/' نىڭ ئاستىغا كۆچۇرۇڭ
+قىستۇرمىنى چۈشىرىپ '/wp-content/plugins/' نىڭ ئاستىغا كۆچۇرۇڭ .
 
 #### 使用说明
 
-قىستۇرما تەڭشىكى كۆرۈنمە يۈزى 
+قىستۇرما تەڭشىكى كۆرۈنمە يۈزى :
 
 ![shiftt-notify](https://gitee.com/Shift-Bloger/shiftt-notify/raw/master/images/shiftbloger-notify.png)
 
-ئاخىرقى ئۈنۈم 
+ئاخىرقى ئۈنۈم :
 
 ![shift-msg](https://gitee.com/Shift-Bloger/shiftt-notify/raw/master/images/shiftbloger-msg.png)

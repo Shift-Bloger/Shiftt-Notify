@@ -15,3 +15,10 @@
 
 #### 使用说明
 
+قىستۇرما تەڭشىكى كۆرۈنمە يۈزى 
+
+![shiftt-notify](https://gitee.com/Shift-Bloger/shiftt-notify/raw/master/images/shiftbloger-notify.png)
+
+ئاخىرقى ئۈنۈم 
+
+![shift-msg](https://gitee.com/Shift-Bloger/shiftt-notify/raw/master/images/shiftbloger-msg.png)

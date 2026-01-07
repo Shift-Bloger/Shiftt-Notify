@@ -9,16 +9,16 @@ Author URI: https://www.shiftt.cn/
 */
 
 add_action( 'admin_menu', 'shiftt_baxkurux_tizimliki' );
-
 function shiftt_baxkurux_tizimliki() {
-       add_submenu_page(
-              'tools.php',
-              'ئەسكەرتكۈچى تەڭشىكى',
-              'ئەسكەرتكۈچى',
-              'manage_options', 
-              'shiftt-setting',
-              'shiftt_notify',
-              1000 ); 
+    add_submenu_page(
+        'tools.php',
+        'ئەسكەرتكۈچى تەڭشىكى',
+        'ئەسكەرتكۈچى',
+        'manage_options', 
+        'shiftt-setting',
+        'shiftt_notify',
+        1000 
+    ); 
 }
 
 function shiftt_notify() { ?>  
@@ -29,8 +29,7 @@ function shiftt_notify() { ?>
     <p>مەزكۇر مۇلازىمىتىرڭىز IP ئادىرىسىنى سالون ئاق تىزىملىكىگە كىرگۈزۈڭ .</p>   
     <br/>
         
-    <form method="post" name="shiftt_set" id="shiftt_set">   
-        
+    <form method="post" name="shiftt_set" id="shiftt_set">
         <table class="form-table" role="presentation">
             <tbody>
                 <tr>
@@ -66,21 +65,18 @@ function shiftt_notify() { ?>
         <p class="submit">   
             <input type="submit" name="option_submit" id="option_submit" class="button button-primary" value="ساقلاش">
         </p> 
-    </form>   
-  
+    </form>
+
 <?php  }   
 
-if(isset($_POST['option_submit'])){   
-
+if(isset($_POST['option_submit'])){
     update_option('shiftt_appid',$_POST['shiftt_appid']);
     update_option('shiftt_appsecret',$_POST['shiftt_appsecret']);
     update_option('shiftt_wxtemplateid',$_POST['shiftt_wxtemplateid']);
     update_option('shiftt_author_openid',$_POST['shiftt_author_openid']); 
-   
 }  
 
 add_action('wp_insert_comment', 'shiftt_send_msg');
-
 function shiftt_send_msg($comment_id) {
     
     $appid = get_option('shiftt_appid');
@@ -98,10 +94,9 @@ function shiftt_send_msg($comment_id) {
     $content = $comment->comment_content ;
     $link = get_comment_link($comment_id);
     
+    $tokenurl = "https://api.weixin.qq.com/cgi-bin/token?grant_type=client_credential&appid=" . $appid . "&secret=" . $appsecret;
 
-    $aurl = "https://api.weixin.qq.com/cgi-bin/token?grant_type=client_credential&appid=" . $appid . "&secret=" . $appsecret;
-
-    $body = wp_remote_retrieve_body( wp_remote_get( $aurl ) );
+    $body = wp_remote_retrieve_body( wp_remote_get( $tokenurl ) );
     $body = json_decode( $body, true );
     $access_token = $body['access_token'];
 
@@ -114,7 +109,7 @@ function shiftt_send_msg($comment_id) {
     $data3 = $content;
     $remark = "بۇيەرنى بىسىپ كىرىپ جاۋاب قايتۇرۇڭ";
 
-    $wurl = "https://api.weixin.qq.com/cgi-bin/message/template/send?access_token=" . $access_token;
+    $sendurl = "https://api.weixin.qq.com/cgi-bin/message/template/send?access_token=" . $access_token;
 
     $data = '{
        "touser":"' . $openid . '",
@@ -142,7 +137,7 @@ function shiftt_send_msg($comment_id) {
                }
             }
         }';
-    $send = wp_remote_post($wurl, array(
+    $send = wp_remote_post($sendurl, array(
         'body' => $data,
         'method' => 'POST',
         'headers' => array('Content-Type' => 'application/json'),
